@@ -9,6 +9,8 @@ impresa del settore primario.
 Project Work – CdS Informatica per le Aziende Digitali (L-31), Università Telematica Pegaso
 Tema n. 3 «Tecnologia web per la sostenibilità d’impresa» – Traccia n. 17.
 
+**Sito online:** https://carminerea9926.github.io/radici-e-roccia-carmine-rea/
+
 ## Caratteristiche
 - Solo **HTML5 e CSS3**, nessun JavaScript, nessuna libreria o font esterno
 - Struttura semantica e accessibilità secondo le WCAG 2.1 (skip link, focus visibile, contrasti AA)
