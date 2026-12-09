@@ -1,12 +1,17 @@
-Inserire in questa cartella i PDF ufficiali scaricati dal sito melinda.it,
-rinominandoli esattamente cosi:
+Questa cartella contiene i documenti scaricabili dalla pagina:
 
   melinda-bilancio-sostenibilita-2023.pdf
-     <- https://melinda.it/wp-content/uploads/2024/02/240227_Bilancio-Melinda-2023-web-doppie.pdf
+     copia del documento ufficiale:
+     https://melinda.it/wp-content/uploads/2024/02/240227_Bilancio-Melinda-2023-web-doppie.pdf
 
   melinda-bilancio-tfs.pdf
-     <- https://melinda.it/wp-content/uploads/2020/11/Bilancio_Tfs.pdf
+     copia del documento ufficiale:
+     https://melinda.it/wp-content/uploads/2020/11/Bilancio_Tfs.pdf
+
+  indicatori-sostenibilita-melinda.csv
+     indicatori estratti dal Bilancio di Sostenibilita 2023 (separatore ;)
 
 L'attributo HTML "download" funziona solo per file serviti dallo stesso
 dominio della pagina: per questo i PDF sono copiati qui e non collegati
-direttamente al sito del consorzio.
+direttamente al sito del consorzio. I documenti restano di proprieta del
+Consorzio Melinda.

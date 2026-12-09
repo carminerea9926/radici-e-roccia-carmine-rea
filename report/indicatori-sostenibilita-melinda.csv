@@ -1,11 +1,22 @@
-indicatore;valore;unita;ambito;fonte
-Meleti con irrigazione a goccia;97;%;Ambiente - acqua;Consorzio Melinda, Bilancio di Sostenibilita 2023
-Risparmio idrico rispetto a irrigazione tradizionale;30;%;Ambiente - acqua;Consorzio Melinda, Bilancio di Sostenibilita 2023
-Energia elettrica da fonti rinnovabili (idroelettrico e fotovoltaico);100;%;Ambiente - energia;Consorzio Melinda, Bilancio di Sostenibilita 2023
-Produzione annua impianti fotovoltaici;4,8;milioni di kWh;Ambiente - energia;Consorzio Melinda, comunicati stampa
-Risparmio energetico celle ipogee rispetto a magazzini di superficie;30;%;Ambiente - energia;Consorzio Melinda, celleipogee.melinda.it
-Capacita delle celle ipogee;30000;tonnellate di mele;Ambiente - suolo;Consorzio Melinda, comunicati stampa
-Lunghezza funivia frutteto-celle ipogee;1,3;km;Ambiente - trasporti;Consorzio Melinda, comunicati stampa 2025
-Riduzione fitofarmaci per ettaro 2014-2021 (Trentino);42;%;Ambiente - difesa;APOT
-Cooperative socie;16;numero;Sociale - governance;Consorzio Melinda
-Famiglie socie;4000;numero (circa);Sociale - governance;Consorzio Melinda
+indicatore;valore;unita;periodo;fonte
+Consumo di energia elettrica del consorzio;52683509;kWh;esercizio 2021/22;Bilancio di Sostenibilita 2023
+Quota di energia da fonte idroelettrica;90,29;%;esercizio 2021/22;Bilancio di Sostenibilita 2023
+Quota di energia da fotovoltaico;9,71;%;esercizio 2021/22;Bilancio di Sostenibilita 2023
+Energia fotovoltaica prodotta;5542734;kWh;esercizio 2021/22;Bilancio di Sostenibilita 2023
+Energia fotovoltaica ceduta al GSE;1193769;kWh;esercizio 2021/22;Bilancio di Sostenibilita 2023
+Meleti con irrigazione a goccia;97;%;2023 (obiettivo 2026: 100%);Bilancio di Sostenibilita 2023
+Risparmio idrico rispetto ai metodi tradizionali;30;% (oltre);2023;Bilancio di Sostenibilita 2023
+Capacita delle celle ipogee;40000;tonnellate di mele;2023;Bilancio di Sostenibilita 2023
+Energia risparmiata dalle celle ipogee rispetto alla conservazione di superficie;12;GWh;2023;Bilancio di Sostenibilita 2023
+Viaggi di veicoli a motore evitati ogni anno dalla funivia (stima);12000;numero;stima;Bilancio di Sostenibilita 2023
+Imballaggi utilizzati;23000;tonnellate;esercizio 2021/22;Bilancio di Sostenibilita 2023
+Imballaggi da fonti rinnovabili;21400;tonnellate (oltre);esercizio 2021/22;Bilancio di Sostenibilita 2023
+Superficie a varieta resistenti;99;ettari;2021 (obiettivo 2026: +45 ha);Bilancio di Sostenibilita 2023
+Superficie biologica;240;ettari (oltre);2023;Bilancio di Sostenibilita 2023
+Obiettivo superficie coperta dal sistema S.O.PH.I.A.;300;ettari;obiettivo 2026;Bilancio di Sostenibilita 2023
+Dipendenti;1438;numero;esercizio 2021/22;Bilancio di Sostenibilita 2023
+Ricavi;276255868;euro;esercizio 2021/22;Bilancio di Sostenibilita 2023
+Valore liquidato ai soci;152571493;euro;esercizio 2021/22;Bilancio di Sostenibilita 2023
+Mele vendute;416130801;kg;esercizio 2021/22;Bilancio di Sostenibilita 2023
+Cooperative socie;16;numero;2023;Bilancio di Sostenibilita 2023
+Famiglie socie;4000;numero (circa);2023;Bilancio di Sostenibilita 2023
