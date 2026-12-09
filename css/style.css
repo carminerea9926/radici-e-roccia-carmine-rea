@@ -60,13 +60,6 @@
   --larghezza: 72rem;
 }
 
-/* Il colore dei titoli è dichiarato sul body (non su :root) perché deve
-   "seguire" il valore di --primario-scuro ridefinito dalle stagioni:
-   una var() viene risolta sull'elemento dove la proprietà è dichiarata */
-body {
-  --colore-titoli: var(--primario-scuro);
-}
-
 /* I temi stagionali: body:has(...) seleziona il body SOLO se contiene un
    radio button selezionato con quell'id. Prima di :has() (supportato dai
    browser moderni dal 2023) questo richiedeva JavaScript. */
@@ -111,6 +104,13 @@ html {
 }
 
 body {
+  /* Il colore dei titoli è dichiarato qui sul body e non su :root.
+     All'inizio l'avevo messo su :root e, cambiando stagione, i titoli
+     restavano verdi: una var() viene risolta sull'elemento in cui è
+     dichiarata, quindi deve stare dove le stagioni ridefiniscono
+     --primario-scuro, cioè sul body */
+  --colore-titoli: var(--primario-scuro);
+
   margin: 0;
   font-family: var(--font-testo);
   font-size: 1.0625rem;       /* 17px: leggermente più grande del default */
@@ -159,7 +159,7 @@ abbr[title] { text-decoration: underline dotted; cursor: help; }
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }
@@ -407,7 +407,6 @@ abbr[title] { text-decoration: underline dotted; cursor: help; }
   margin: 0;
   padding: 0 0 0 var(--sp-5);
   position: relative;
-  /* Contatore CSS non necessario: i numeri sono già nei titoli h3 */
 }
 /* La linea verticale della timeline è uno pseudo-elemento: nessun markup extra */
 .viaggio::before {
