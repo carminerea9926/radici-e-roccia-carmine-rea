@@ -5,9 +5,12 @@ cooperative frutticole della Val di Non e della Val di Sole (Trentino). La pagin
 le principali azioni descritte nel Bilancio di Sostenibilità 2023 e permette di scaricare
 i bilanci in PDF.
 
-**Autore:** Carmine Rea
-Project Work – CdS Informatica per le Aziende Digitali (L-31), Università Telematica Pegaso
-Tema n. 3 «Tecnologia web per la sostenibilità d’impresa» – Traccia n. 17
+| | |
+|---|---|
+| **Autore** | Carmine Rea |
+| **Corso di laurea** | Informatica per le Aziende Digitali (L-31), Università Telematica Pegaso |
+| **Tema** | n. 3 – Tecnologia web per la sostenibilità d’impresa |
+| **Traccia** | n. 17 – Sviluppo di una pagina web per il download dei report di sostenibilità di un’impresa del settore primario |
 
 **Sito online:** https://carminerea9926.github.io/radici-e-roccia-carmine-rea/
 
