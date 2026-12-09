@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  PROGETTO "RADICI & ROCCIA"
+  Pagina web per la divulgazione delle attività di sostenibilità e per il
+  download dei bilanci di sostenibilità del Consorzio Melinda (Val di Non
+  e Val di Sole, Trentino), impresa del settore primario (frutticoltura).
+
+  Autore: Carmine Rea
+  Project Work - CdS Informatica per le Aziende Digitali (L-31)
+  Tema n. 3 - Traccia n. 17
+
+  Scelte tecniche principali:
+  - solo HTML5 + CSS3, nessun JavaScript: la pagina funziona anche con
+    script disabilitati ed è leggera da caricare in zone rurali con
+    connettività limitata;
+  - struttura semantica (header, nav, main, section, article, footer)
+    per lettori di schermo e motori di ricerca;
+  - interattività ottenuta con elementi nativi (<details>, radio button)
+    combinati con il selettore CSS :has();
+  - link di download con attributo "download" verso file locali.
+
+  NOTA: progetto didattico, non ufficiale e non affiliato al Consorzio
+  Melinda. Marchi e documenti appartengono ai rispettivi titolari.
+  =====================================================================
+-->
+<html lang="it">
+<head>
+  <!-- Codifica dei caratteri: UTF-8 gestisce correttamente accenti e simboli (€, °, ²) -->
+  <meta charset="UTF-8">
+
+  <!-- Viewport: indispensabile per il responsive design. Senza questa riga
+       gli smartphone mostrerebbero la pagina "rimpicciolita" come su desktop -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Descrizione usata dai motori di ricerca nell'anteprima dei risultati -->
+  <meta name="description" content="Le azioni di sostenibilità del Consorzio Melinda, dal frutteto alle celle ipogee nella roccia, e il download dei bilanci di sostenibilità.">
+
+  <!-- Colore della barra del browser su mobile, coerente con la palette -->
+  <meta name="theme-color" content="#2f5d3a">
+
+  <!-- Autore della pagina -->
+  <meta name="author" content="Carmine Rea">
+
+  <title>Radici &amp; Roccia · La sostenibilità di Melinda e i suoi bilanci</title>
+
+  <!-- Icona della scheda del browser: un SVG inline codificato come data URI,
+       così non serve un file .ico separato -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='12' fill='%23c8a227'/%3E%3Cpath d='M16 6 q4 -5 8 -3' stroke='%232f5d3a' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+
+  <!-- Foglio di stile esterno: separare struttura (HTML) e presentazione (CSS)
+       rende il codice più manutenibile e permette al browser di metterlo in cache -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- =================================================================
+       SELETTORE DELLE STAGIONI (tema cromatico)
+       Quattro radio button nascosti visivamente ma accessibili. Il CSS usa
+       body:has(#stagione-xxx:checked) per cambiare le variabili colore di
+       tutta la pagina: il sito "cambia stagione" come il frutteto.
+       Sono posti all'inizio del body perché :has() li trovi come discendenti.
+       ================================================================= -->
+  <fieldset class="stagioni" aria-label="Scegli la stagione del frutteto (tema colori)">
+    <legend class="sr-only">Tema colori della pagina</legend>
+    <input type="radio" name="stagione" id="stagione-primavera" checked>
+    <label for="stagione-primavera" title="Primavera: la fioritura">
+      <span aria-hidden="true">🌸</span><span class="sr-only">Primavera</span>
+    </label>
+    <input type="radio" name="stagione" id="stagione-estate">
+    <label for="stagione-estate" title="Estate: il frutto cresce">
+      <span aria-hidden="true">🌿</span><span class="sr-only">Estate</span>
+    </label>
+    <input type="radio" name="stagione" id="stagione-autunno">
+    <label for="stagione-autunno" title="Autunno: la raccolta">
+      <span aria-hidden="true">🍎</span><span class="sr-only">Autunno</span>
+    </label>
+    <input type="radio" name="stagione" id="stagione-inverno">
+    <label for="stagione-inverno" title="Inverno: le mele riposano nella roccia">
+      <span aria-hidden="true">❄️</span><span class="sr-only">Inverno</span>
+    </label>
+  </fieldset>
+
+  <!-- Link "salta al contenuto": primo elemento raggiungibile con il tasto Tab.
+       Chi naviga da tastiera o con screen reader evita di ripercorrere il menu -->
+  <a class="skip-link" href="#contenuto">Salta al contenuto principale</a>
+
+  <!-- =================================================================
+       INTESTAZIONE E NAVIGAZIONE
+       ================================================================= -->
+  <header class="intestazione">
+    <div class="contenitore intestazione__riga">
+      <!-- Logotipo testuale del progetto (non il marchio ufficiale) -->
+      <a class="logo" href="#top" aria-label="Radici e Roccia, torna all'inizio">
+        <svg class="logo__icona" viewBox="0 0 40 40" aria-hidden="true">
+          <!-- La mela -->
+          <circle cx="20" cy="23" r="13" class="logo__mela"/>
+          <!-- Il picciolo e la foglia -->
+          <path d="M20 10 q1 -6 6 -7" class="logo__picciolo"/>
+          <path d="M22 8 q8 -3 11 3 q-7 3 -11 -3z" class="logo__foglia"/>
+          <!-- Le linee che richiamano gli strati della roccia dolomitica -->
+          <path d="M9 27 h22 M11 31 h18" class="logo__strati"/>
+        </svg>
+        <span>Radici <em>&amp;</em> Roccia</span>
+      </a>
+
+      <!-- Menu di navigazione: un elenco di link alle sezioni (ancore).
+           aria-label distingue questa nav da eventuali altre per gli screen reader -->
+      <nav aria-label="Navigazione principale">
+        <ul class="menu">
+          <li><a href="#impresa">L'impresa</a></li>
+          <li><a href="#viaggio">Il viaggio della mela</a></li>
+          <li><a href="#numeri">I numeri</a></li>
+          <li><a class="menu__cta" href="#report">Scarica i report</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+
+    <!-- =================================================================
+         HERO: messaggio principale e indicatori-chiave in evidenza
+         ================================================================= -->
+    <section class="hero" id="top" aria-labelledby="hero-titolo">
+      <div class="contenitore hero__griglia">
+        <div class="hero__testo">
+          <p class="occhiello">Consorzio Melinda · Val di Non e Val di Sole</p>
+          <h1 id="hero-titolo">Una mela coltivata in montagna, <span class="evidenza">conservata nella roccia</span>, raccontata con trasparenza.</h1>
+          <p class="hero__lead">
+            Sedici cooperative e circa 4.000 famiglie di frutticoltori trentini
+            hanno scelto di misurare e rendicontare il proprio impatto su
+            ambiente, persone e territorio. Questa pagina ne riassume le azioni
+            e ti permette di scaricare i bilanci di sostenibilità.
+          </p>
+          <!-- Due "call to action": la principale porta al download, la secondaria al racconto -->
+          <div class="hero__azioni">
+            <a class="bottone bottone--pieno" href="#report">Vai ai bilanci di sostenibilità</a>
+            <a class="bottone bottone--vuoto" href="#viaggio">Scopri il viaggio della mela</a>
+          </div>
+        </div>
+
+        <!-- Illustrazione vettoriale decorativa (aria-hidden): un versante di
+             montagna con i filari in superficie e le celle scavate nella roccia.
+             Usare SVG inline evita richieste di rete e si adatta a ogni schermo -->
+        <figure class="hero__illustrazione" aria-hidden="true">
+          <svg viewBox="0 0 400 320" role="presentation">
+            <!-- Cielo e sole -->
+            <circle cx="320" cy="60" r="30" class="ill-sole"/>
+            <!-- Profilo delle montagne -->
+            <path d="M0 150 L80 70 L140 120 L210 40 L300 130 L400 80 L400 320 L0 320 Z" class="ill-monte"/>
+            <!-- Fascia del frutteto (superficie) -->
+            <path d="M0 165 Q200 135 400 160 L400 185 Q200 160 0 190 Z" class="ill-prato"/>
+            <!-- Alberi di melo: cerchi (chioma) con tronco -->
+            <g class="ill-alberi">
+              <rect x="48" y="162" width="4" height="14"/><circle cx="50" cy="157" r="11"/>
+              <rect x="108" y="156" width="4" height="14"/><circle cx="110" cy="151" r="11"/>
+              <rect x="168" y="152" width="4" height="14"/><circle cx="170" cy="147" r="11"/>
+              <rect x="228" y="150" width="4" height="14"/><circle cx="230" cy="145" r="11"/>
+              <rect x="288" y="152" width="4" height="14"/><circle cx="290" cy="147" r="11"/>
+              <rect x="348" y="155" width="4" height="14"/><circle cx="350" cy="150" r="11"/>
+            </g>
+            <!-- Strati della roccia -->
+            <path d="M0 215 Q200 200 400 215 M0 250 Q200 236 400 252 M0 290 Q200 276 400 292" class="ill-strati"/>
+            <!-- Celle ipogee: archi scavati nella roccia -->
+            <g class="ill-celle">
+              <path d="M120 280 v-24 a16 16 0 0 1 32 0 v24 z"/>
+              <path d="M170 280 v-24 a16 16 0 0 1 32 0 v24 z"/>
+              <path d="M220 280 v-24 a16 16 0 0 1 32 0 v24 z"/>
+            </g>
+            <!-- Mele dentro le celle -->
+            <g class="ill-mele">
+              <circle cx="136" cy="270" r="5"/><circle cx="186" cy="270" r="5"/><circle cx="236" cy="270" r="5"/>
+            </g>
+          </svg>
+          <figcaption>Dal frutteto in superficie alle celle scavate nella dolomia.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         L'IMPRESA: contesto in cui opera Melinda
+         ================================================================= -->
+    <section class="sezione" id="impresa" aria-labelledby="impresa-titolo">
+      <div class="contenitore">
+        <h2 id="impresa-titolo"><span class="sezione__numero" aria-hidden="true">01</span> L'impresa e il suo territorio</h2>
+
+        <div class="due-colonne">
+          <div>
+            <p>
+              Melinda è un <strong>consorzio di cooperative agricole</strong>
+              nato nel 1989 dall'unione di sedici cooperative frutticole delle
+              valli di Non e di Sole, in Trentino. I soci sono famiglie di
+              agricoltori che coltivano meleti di dimensione spesso piccola, su
+              terreni di media e alta collina: un'agricoltura di montagna, in
+              cui suolo, acqua e clima sono risorse limitate e preziose.
+            </p>
+            <p>
+              Il consorzio raccoglie la produzione dei soci, la conserva, la
+              seleziona, la confeziona e la commercializza con un marchio
+              unico. La mela delle due valli è tutelata dalla
+              <abbr title="Denominazione di Origine Protetta">DOP</abbr>
+              «Mela Val di Non», che lega il prodotto a un territorio preciso e
+              a un disciplinare di produzione.
+            </p>
+          </div>
+
+          <!-- Lista di definizioni (dl/dt/dd): la struttura più corretta per
+               coppie "etichetta - valore" come una scheda anagrafica -->
+          <dl class="scheda">
+            <div><dt>Settore</dt><dd>Primario: frutticoltura (melicoltura)</dd></div>
+            <div><dt>Forma giuridica</dt><dd>Consorzio, società cooperativa agricola</dd></div>
+            <div><dt>Fondazione</dt><dd>1989</dd></div>
+            <div><dt>Territorio</dt><dd>Val di Non e Val di Sole (TN)</dd></div>
+            <div><dt>Base sociale</dt><dd>16 cooperative, circa 4.000 famiglie</dd></div>
+            <div><dt>Ultimo bilancio di sostenibilità</dt><dd>Edizione 2023, standard GRI</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         IL VIAGGIO DELLA MELA: le azioni di sostenibilità raccontate come
+         le tappe di una filiera, dal campo alla tavola. È un elenco ordinato
+         (<ol>) perché le tappe hanno una sequenza logica.
+         ================================================================= -->
+    <section class="sezione sezione--tinta" id="viaggio" aria-labelledby="viaggio-titolo">
+      <div class="contenitore">
+        <h2 id="viaggio-titolo"><span class="sezione__numero" aria-hidden="true">02</span> Il viaggio di una mela sostenibile</h2>
+        <p class="sezione__intro">
+          Le iniziative descritte nel bilancio di sostenibilità si leggono meglio
+          seguendo il percorso del frutto: cinque tappe, dal suolo del frutteto
+          fino allo scaffale.
+        </p>
+
+        <ol class="viaggio">
+          <!-- Ogni tappa è un <article>: un contenuto autonomo, con titolo proprio -->
+          <li class="tappa">
+            <article>
+              <span class="tappa__icona" aria-hidden="true">💧</span>
+              <h3>1. Nel frutteto: acqua e suolo</h3>
+              <p>
+                L'irrigazione a goccia copre il <strong>97% dei meleti</strong>
+                e consente un risparmio idrico intorno al <strong>30%</strong>
+                rispetto ai sistemi tradizionali. Negli impianti di lavorazione
+                l'acqua viene ricircolata.
+              </p>
+              <p>
+                Il consorzio ha avviato un percorso di <strong>agricoltura
+                rigenerativa</strong>: pratiche che ripristinano la fertilità del
+                suolo e ne aumentano la capacità di trattenere carbonio.
+              </p>
+            </article>
+          </li>
+
+          <li class="tappa">
+            <article>
+              <span class="tappa__icona" aria-hidden="true">🐝</span>
+              <h3>2. Difesa e biodiversità</h3>
+              <p>
+                La coltivazione segue i principi della <strong>produzione
+                integrata</strong>, con varietà più resistenti alle malattie che
+                richiedono meno trattamenti. Nel Trentino frutticolo l'uso di
+                fitofarmaci per ettaro è calato del 42% tra il 2014 e il 2021
+                (dati APOT).
+              </p>
+              <p>
+                Con la Fondazione Edmund Mach è attivo un
+                <strong>biomonitoraggio con le api</strong>: sensibili agli
+                inquinanti, segnalano per tempo eventuali squilibri ambientali.
+              </p>
+            </article>
+          </li>
+
+          <li class="tappa">
+            <article>
+              <span class="tappa__icona" aria-hidden="true">☀️</span>
+              <h3>3. Lavorazione a energia rinnovabile</h3>
+              <p>
+                Il fabbisogno elettrico è coperto da <strong>fonti
+                rinnovabili</strong>, idroelettrico e fotovoltaico. I pannelli,
+                installati sui tetti dei magazzini in due fasi (2008 e 2011),
+                producono circa <strong>4,8 milioni di kWh</strong> l'anno, e il
+                piano industriale ne prevede il raddoppio.
+              </p>
+            </article>
+          </li>
+
+          <li class="tappa tappa--roccia">
+            <article>
+              <span class="tappa__icona" aria-hidden="true">⛰️</span>
+              <h3>4. Conservazione nella roccia</h3>
+              <p>
+                Le <strong>celle ipogee</strong> sono ricavate nelle cavità
+                della miniera di dolomia di Rio Maggiore, a circa 300 metri
+                all'interno della montagna. La temperatura naturalmente stabile
+                della roccia riduce l'energia per il freddo di circa il
+                <strong>30%</strong> rispetto ai magazzini di superficie e
+                <strong>non consuma suolo agricolo</strong>. La capacità supera
+                le 30.000 tonnellate di mele.
+              </p>
+            </article>
+          </li>
+
+          <li class="tappa">
+            <article>
+              <span class="tappa__icona" aria-hidden="true">🚡</span>
+              <h3>5. Trasporto e confezione</h3>
+              <p>
+                Dal 2025 una <strong>funivia lunga circa 1,3 km</strong>,
+                finanziata anche con fondi PNRR, collega lo stabilimento di
+                Predaia alle celle ipogee ed evita <strong>migliaia di viaggi in
+                camion</strong> ogni anno. Le confezioni sono riciclabili e
+                quelle delle mele biologiche sono compostabili.
+              </p>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         I NUMERI: indicatori in forma di "cruscotto". Per ogni valore c'è
+         una barra proporzionale disegnata in CSS (variabile --valore).
+         ================================================================= -->
+    <section class="sezione" id="numeri" aria-labelledby="numeri-titolo">
+      <div class="contenitore">
+        <h2 id="numeri-titolo"><span class="sezione__numero" aria-hidden="true">03</span> La sostenibilità in numeri</h2>
+
+        <ul class="cruscotto">
+          <!-- La proprietà personalizzata --valore (0-100) viene letta dal CSS
+               per disegnare la barra: il dato resta nell'HTML, la grafica nel CSS -->
+          <li class="indicatore" style="--valore: 97">
+            <span class="indicatore__cifra">97%</span>
+            <span class="indicatore__etichetta">meleti con irrigazione a goccia</span>
+            <span class="indicatore__barra" aria-hidden="true"></span>
+          </li>
+          <li class="indicatore" style="--valore: 100">
+            <span class="indicatore__cifra">100%</span>
+            <span class="indicatore__etichetta">energia elettrica da fonti rinnovabili</span>
+            <span class="indicatore__barra" aria-hidden="true"></span>
+          </li>
+          <li class="indicatore" style="--valore: 30">
+            <span class="indicatore__cifra">−30%</span>
+            <span class="indicatore__etichetta">acqua rispetto all'irrigazione tradizionale</span>
+            <span class="indicatore__barra" aria-hidden="true"></span>
+          </li>
+          <li class="indicatore" style="--valore: 30">
+            <span class="indicatore__cifra">−30%</span>
+            <span class="indicatore__etichetta">energia per la conservazione nelle celle ipogee</span>
+            <span class="indicatore__barra" aria-hidden="true"></span>
+          </li>
+          <li class="indicatore" style="--valore: 42">
+            <span class="indicatore__cifra">−42%</span>
+            <span class="indicatore__etichetta">fitofarmaci per ettaro, 2014-2021 (Trentino, dati APOT)</span>
+            <span class="indicatore__barra" aria-hidden="true"></span>
+          </li>
+          <li class="indicatore indicatore--testo">
+            <span class="indicatore__cifra">4.000</span>
+            <span class="indicatore__etichetta">famiglie socie in 16 cooperative</span>
+          </li>
+        </ul>
+        <p class="nota">
+          Fonti: Bilancio di Sostenibilità 2023 del Consorzio Melinda, comunicati
+          stampa del consorzio e di APOT. I valori sono arrotondati.
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         DOWNLOAD DEI REPORT
+         Filtro per tipologia realizzato senza JavaScript: tre radio button e
+         il selettore :has() nascondono le schede che non corrispondono.
+         ================================================================= -->
+    <section class="sezione sezione--tinta" id="report" aria-labelledby="report-titolo">
+      <div class="contenitore">
+        <h2 id="report-titolo"><span class="sezione__numero" aria-hidden="true">04</span> Scarica i bilanci di sostenibilità</h2>
+        <p class="sezione__intro">
+          I documenti sono in formato PDF. Puoi scaricarli dal pulsante principale
+          o consultarli sulla fonte originale.
+        </p>
+
+        <div class="archivio">
+          <!-- Filtro: fieldset + legend raggruppa i controlli in modo accessibile -->
+          <fieldset class="filtro">
+            <legend>Mostra:</legend>
+            <input type="radio" name="filtro" id="filtro-tutti" checked>
+            <label for="filtro-tutti">Tutti</label>
+            <input type="radio" name="filtro" id="filtro-melinda">
+            <label for="filtro-melinda">Bilanci Melinda</label>
+            <input type="radio" name="filtro" id="filtro-filiera">
+            <label for="filtro-filiera">Documenti di filiera e dati</label>
+          </fieldset>
+
+          <!-- Elenco dei documenti. L'attributo data-tipo classifica ogni
+               scheda e viene usato dal CSS per il filtro -->
+          <ul class="documenti">
+
+            <li class="documento documento--evidenza" data-tipo="melinda">
+              <article>
+                <!-- Copertina stilizzata generata in CSS: nessuna immagine da scaricare -->
+                <div class="documento__copertina" aria-hidden="true">
+                  <span>2023</span>
+                </div>
+                <div class="documento__corpo">
+                  <p class="documento__etichetta">Ultimo disponibile · Standard GRI</p>
+                  <h3>Bilancio di Sostenibilità 2023</h3>
+                  <p>
+                    Il primo bilancio di sostenibilità del Consorzio Melinda:
+                    governance, filiera, gestione di acqua ed energia, agricoltura
+                    rigenerativa, biodiversità e persone.
+                  </p>
+                  <p class="documento__meta">PDF · pubblicato a febbraio 2024</p>
+                  <div class="documento__azioni">
+                    <!-- L'attributo "download" chiede al browser di salvare il file
+                         invece di aprirlo; il valore è il nome proposto all'utente.
+                         Funziona per file dello stesso dominio, per questo il PDF è
+                         copiato nella cartella /report del sito -->
+                    <a class="bottone bottone--pieno"
+                       href="report/melinda-bilancio-sostenibilita-2023.pdf"
+                       download="Melinda_Bilancio_Sostenibilita_2023.pdf"
+                       type="application/pdf">
+                      <span aria-hidden="true">⬇</span> Scarica il PDF
+                    </a>
+                    <!-- Link alla fonte: target="_blank" apre una nuova scheda,
+                         rel="noopener" impedisce alla pagina aperta di controllare
+                         questa (buona pratica di sicurezza) -->
+                    <a class="link-fonte"
+                       href="https://melinda.it/wp-content/uploads/2024/02/240227_Bilancio-Melinda-2023-web-doppie.pdf"
+                       target="_blank" rel="noopener">
+                      Fonte ufficiale <span class="sr-only">(si apre in una nuova scheda)</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </li>
+
+            <li class="documento" data-tipo="melinda">
+              <article>
+                <div class="documento__copertina documento__copertina--archivio" aria-hidden="true">
+                  <span>TFS</span>
+                </div>
+                <div class="documento__corpo">
+                  <p class="documento__etichetta">Archivio</p>
+                  <h3>Bilancio «Trentino Frutticolo Sostenibile»</h3>
+                  <p>
+                    Il documento del percorso da cui nasce la rendicontazione del
+                    consorzio, sviluppato nell'ambito del progetto promosso da APOT.
+                  </p>
+                  <p class="documento__meta">PDF · pubblicato nel 2020</p>
+                  <div class="documento__azioni">
+                    <a class="bottone bottone--pieno"
+                       href="report/melinda-bilancio-tfs.pdf"
+                       download="Melinda_Bilancio_Trentino_Frutticolo_Sostenibile.pdf"
+                       type="application/pdf">
+                      <span aria-hidden="true">⬇</span> Scarica il PDF
+                    </a>
+                    <a class="link-fonte"
+                       href="https://melinda.it/wp-content/uploads/2020/11/Bilancio_Tfs.pdf"
+                       target="_blank" rel="noopener">
+                      Fonte ufficiale <span class="sr-only">(si apre in una nuova scheda)</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </li>
+
+            <li class="documento" data-tipo="filiera">
+              <article>
+                <div class="documento__copertina documento__copertina--dati" aria-hidden="true">
+                  <span>CSV</span>
+                </div>
+                <div class="documento__corpo">
+                  <p class="documento__etichetta">Dati aperti</p>
+                  <h3>Indicatori chiave in formato tabellare</h3>
+                  <p>
+                    Gli indicatori presentati in questa pagina, con unità di
+                    misura e fonte, in un file CSV apribile con qualsiasi foglio
+                    di calcolo.
+                  </p>
+                  <p class="documento__meta">CSV · meno di 2 kB</p>
+                  <div class="documento__azioni">
+                    <a class="bottone bottone--pieno"
+                       href="report/indicatori-sostenibilita-melinda.csv"
+                       download="indicatori-sostenibilita-melinda.csv"
+                       type="text/csv">
+                      <span aria-hidden="true">⬇</span> Scarica il CSV
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </li>
+
+            <li class="documento" data-tipo="filiera">
+              <article>
+                <div class="documento__copertina documento__copertina--filiera" aria-hidden="true">
+                  <span>APOT</span>
+                </div>
+                <div class="documento__corpo">
+                  <p class="documento__etichetta">Filiera trentina</p>
+                  <h3>Bilanci di sostenibilità APOT</h3>
+                  <p>
+                    L'associazione dei produttori ortofrutticoli trentini, di cui
+                    Melinda fa parte, pubblica bilanci con i dati dell'intera
+                    filiera melicola provinciale.
+                  </p>
+                  <p class="documento__meta">Pagina esterna</p>
+                  <div class="documento__azioni">
+                    <a class="bottone bottone--vuoto"
+                       href="https://www.apot.it/bilanci-di-sostenibilita/"
+                       target="_blank" rel="noopener">
+                      Vai all'archivio APOT <span class="sr-only">(si apre in una nuova scheda)</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         DOMANDE FREQUENTI: <details>/<summary> crea fisarmoniche apribili
+         nativamente, accessibili da tastiera, senza JavaScript.
+         ================================================================= -->
+    <section class="sezione" id="faq" aria-labelledby="faq-titolo">
+      <div class="contenitore contenitore--stretto">
+        <h2 id="faq-titolo"><span class="sezione__numero" aria-hidden="true">05</span> Per capire meglio</h2>
+
+        <details class="faq">
+          <summary>Che cos'è un bilancio di sostenibilità?</summary>
+          <p>
+            È un documento con cui un'impresa rende conto, oltre che dei risultati
+            economici, dei propri impatti ambientali, sociali e di governance
+            (i criteri <abbr title="Environmental, Social, Governance">ESG</abbr>).
+            Serve a clienti, soci, finanziatori e comunità locali per valutare
+            in modo trasparente l'impegno dell'azienda.
+          </p>
+        </details>
+
+        <details class="faq">
+          <summary>Che cosa significa «standard GRI»?</summary>
+          <p>
+            La Global Reporting Initiative è un'organizzazione internazionale
+            che definisce gli standard più usati al mondo per la rendicontazione
+            di sostenibilità. Seguire gli standard GRI rende i dati confrontabili
+            tra aziende e tra anni diversi.
+          </p>
+        </details>
+
+        <details class="faq">
+          <summary>Perché conservare le mele dentro una montagna?</summary>
+          <p>
+            All'interno della roccia la temperatura resta naturalmente bassa e
+            costante tutto l'anno. Gli impianti frigoriferi devono quindi lavorare
+            meno, con un risparmio di energia e di emissioni, e non serve
+            costruire nuovi magazzini sottraendo terreno ai frutteti.
+          </p>
+        </details>
+
+        <details class="faq">
+          <summary>Perché per un'impresa agricola è importante rendicontare?</summary>
+          <p>
+            Nel settore primario l'impresa lavora direttamente con risorse
+            naturali: suolo, acqua, biodiversità. Misurarne l'uso permette di
+            migliorare le pratiche, rispondere alle richieste della grande
+            distribuzione e prepararsi agli obblighi europei di rendicontazione
+            (direttiva CSRD e standard ESRS).
+          </p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================================================
+       PIÈ DI PAGINA: fonti, avvertenza e torna-su
+       ================================================================= -->
+  <footer class="piede">
+    <div class="contenitore piede__griglia">
+      <div>
+        <p class="logo logo--piede">Radici <em>&amp;</em> Roccia</p>
+        <p>
+          Progetto didattico realizzato da <strong>Carmine Rea</strong> per il
+          Project Work del corso di laurea in Informatica per le Aziende Digitali (L-31). Non è un sito ufficiale
+          e non è affiliato al Consorzio Melinda. Marchi e documenti appartengono
+          ai rispettivi titolari.
+        </p>
+      </div>
+      <div>
+        <h2 class="piede__titolo">Fonti principali</h2>
+        <ul class="piede__fonti">
+          <li><a href="https://melinda.it/sostenibilita/" target="_blank" rel="noopener">melinda.it, sezione Sostenibilità</a></li>
+          <li><a href="https://celleipogee.melinda.it/" target="_blank" rel="noopener">Celle ipogee Melinda</a></li>
+          <li><a href="https://www.apot.it/bilanci-di-sostenibilita/" target="_blank" rel="noopener">APOT, Bilanci di sostenibilità</a></li>
+        </ul>
+      </div>
+      <a class="torna-su" href="#top">↑ Torna su</a>
+    </div>
+  </footer>
+
+</body>
+</html>

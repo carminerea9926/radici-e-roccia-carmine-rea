@@ -1,0 +1,779 @@
+/* =====================================================================
+   RADICI & ROCCIA - Foglio di stile
+   Autore: Carmine Rea
+   ---------------------------------------------------------------------
+   Organizzazione del file:
+     1. Variabili (design token) e temi stagionali
+     2. Reset e regole di base
+     3. Utilità di accessibilità
+     4. Layout generale (contenitori, sezioni)
+     5. Intestazione e menu
+     6. Hero e illustrazione SVG
+     7. Sezione impresa (scheda anagrafica)
+     8. Il viaggio della mela (timeline)
+     9. Cruscotto indicatori
+    10. Archivio report e filtro senza JavaScript
+    11. FAQ, piè di pagina, selettore stagioni
+    12. Media query: schermi piccoli, tema scuro, movimento ridotto, stampa
+   Nomenclatura delle classi: stile BEM in italiano
+   (blocco__elemento--variante), per esempio .documento__copertina--dati
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. VARIABILI E TEMI STAGIONALI
+   Le "custom properties" CSS centralizzano colori, spaziature e font.
+   Cambiando poche variabili si ricolora l'intero sito: è il meccanismo
+   usato dal selettore delle stagioni.
+   --------------------------------------------------------------------- */
+:root {
+  /* Colori neutri (sfondo e testo) */
+  --sfondo: #fbf8f1;          /* bianco caldo, ricorda la carta naturale */
+  --sfondo-tinta: #f1ecdf;    /* sfondo alternato per separare le sezioni */
+  --superficie: #ffffff;      /* schede e riquadri */
+  --testo: #1f2a22;           /* quasi nero con una punta di verde */
+  --testo-tenue: #55615a;     /* testo secondario, contrasto comunque > 4.5:1 */
+  --bordo: #ddd5c3;
+
+  /* Colori d'accento: questi cambiano con la stagione */
+  --primario: #2f5d3a;        /* verde foglia */
+  --primario-scuro: #1f4228;
+  --accento: #b8322a;         /* rosso mela */
+  --oro: #c8a227;             /* giallo Golden */
+  --roccia: #8a8173;          /* grigio dolomia */
+
+  /* Tipografia: font di sistema, nessun download e ottima leggibilità */
+  --font-testo: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-titoli: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+
+  /* Spaziature su scala modulare e raggi degli angoli */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 1rem;
+  --sp-4: 1.5rem;
+  --sp-5: 2.5rem;
+  --sp-6: 4rem;
+  --raggio: 14px;
+  --ombra: 0 1px 2px rgb(0 0 0 / 0.06), 0 6px 20px rgb(31 42 34 / 0.08);
+
+  /* Larghezza massima del contenuto per righe di testo leggibili */
+  --larghezza: 72rem;
+}
+
+/* Il colore dei titoli è dichiarato sul body (non su :root) perché deve
+   "seguire" il valore di --primario-scuro ridefinito dalle stagioni:
+   una var() viene risolta sull'elemento dove la proprietà è dichiarata */
+body {
+  --colore-titoli: var(--primario-scuro);
+}
+
+/* I temi stagionali: body:has(...) seleziona il body SOLO se contiene un
+   radio button selezionato con quell'id. Prima di :has() (supportato dai
+   browser moderni dal 2023) questo richiedeva JavaScript. */
+body:has(#stagione-estate:checked) {
+  --primario: #3d7a2a;
+  --primario-scuro: #285419;
+  --accento: #d9822b;
+  --sfondo-tinta: #eef3e2;
+}
+body:has(#stagione-autunno:checked) {
+  --primario: #8c2f23;
+  --primario-scuro: #651f17;
+  --accento: #c8a227;
+  --sfondo-tinta: #f5e8dc;
+}
+body:has(#stagione-inverno:checked) {
+  --primario: #3b5a73;
+  --primario-scuro: #263d50;
+  --accento: #8a8173;
+  --sfondo: #f3f5f7;
+  --sfondo-tinta: #e4e9ee;
+}
+
+
+/* ---------------------------------------------------------------------
+   2. RESET E BASE
+   --------------------------------------------------------------------- */
+/* box-sizing: border-box fa includere padding e bordo nella larghezza
+   dichiarata, rendendo i calcoli del layout prevedibili */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Scorrimento fluido quando si clicca un'ancora del menu */
+  scroll-behavior: smooth;
+  /* Compensa l'altezza dell'intestazione fissa: il titolo della sezione
+     raggiunta non finisce nascosto sotto il menu */
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-testo);
+  font-size: 1.0625rem;       /* 17px: leggermente più grande del default */
+  line-height: 1.65;
+  color: var(--testo);
+  background: var(--sfondo);
+  /* Transizione dei colori quando si cambia stagione */
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-titoli);
+  line-height: 1.2;
+  color: var(--colore-titoli);
+  margin: 0 0 var(--sp-3);
+}
+
+/* clamp(min, ideale, max): la dimensione cresce con la larghezza della
+   finestra ma resta entro due limiti. Tipografia fluida senza media query */
+h1 { font-size: clamp(2rem, 1.2rem + 3.2vw, 3.3rem); }
+h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem); }
+h3 { font-size: 1.2rem; }
+
+p { margin: 0 0 var(--sp-3); }
+
+a {
+  color: var(--primario);
+  text-underline-offset: 0.2em;
+}
+a:hover { color: var(--accento); }
+
+img, svg { max-width: 100%; display: block; }
+
+abbr[title] { text-decoration: underline dotted; cursor: help; }
+
+
+/* ---------------------------------------------------------------------
+   3. ACCESSIBILITÀ
+   --------------------------------------------------------------------- */
+/* .sr-only nasconde un elemento alla vista ma lo lascia leggibile dagli
+   screen reader (display:none invece lo nasconderebbe a tutti) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Il link "salta al contenuto" è fuori schermo finché non riceve il focus */
+.skip-link {
+  position: absolute;
+  left: var(--sp-3);
+  top: -4rem;
+  z-index: 100;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--primario-scuro);
+  color: #fff;
+  border-radius: var(--raggio);
+}
+.skip-link:focus { top: var(--sp-3); color: #fff; }
+
+/* Indicatore di focus ben visibile, solo per la navigazione da tastiera
+   (:focus-visible non si attiva con il clic del mouse) */
+:focus-visible {
+  outline: 3px solid var(--oro);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+
+/* ---------------------------------------------------------------------
+   4. LAYOUT GENERALE
+   --------------------------------------------------------------------- */
+.contenitore {
+  width: min(100% - 2.5rem, var(--larghezza));  /* margini laterali minimi */
+  margin-inline: auto;                           /* centratura orizzontale */
+}
+.contenitore--stretto { --larghezza: 48rem; }
+
+.sezione {
+  padding-block: var(--sp-6);
+}
+.sezione--tinta {
+  background: var(--sfondo-tinta);
+  transition: background-color 0.4s ease;
+}
+.sezione__numero {
+  display: block;
+  font-family: var(--font-testo);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--accento);
+}
+.sezione__intro {
+  max-width: 46rem;
+  color: var(--testo-tenue);
+  font-size: 1.1rem;
+  margin-bottom: var(--sp-5);
+}
+
+/* Griglia a due colonne che si riduce a una sola su schermi stretti:
+   auto-fit + minmax evita di scrivere una media query dedicata */
+.due-colonne {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+.nota {
+  font-size: 0.9rem;
+  color: var(--testo-tenue);
+  margin-top: var(--sp-4);
+}
+
+
+/* ---------------------------------------------------------------------
+   5. INTESTAZIONE E MENU
+   --------------------------------------------------------------------- */
+.intestazione {
+  /* position: sticky mantiene il menu visibile durante lo scorrimento */
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  /* Sfondo semitrasparente con sfocatura dei contenuti sottostanti */
+  background: rgb(251 248 241 / 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--bordo);
+}
+.intestazione__riga {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-block: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-titoli);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--colore-titoli);
+  text-decoration: none;
+}
+.logo em { color: var(--accento); font-style: normal; }
+.logo__icona { width: 2.2rem; height: 2.2rem; }
+/* Colori dell'icona SVG gestiti da CSS: seguono le variabili di stagione */
+.logo__mela { fill: var(--accento); }
+.logo__picciolo { stroke: var(--primario-scuro); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+.logo__foglia { fill: var(--primario); }
+.logo__strati { stroke: rgb(255 255 255 / 0.55); stroke-width: 1.5; }
+
+.menu {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  margin: 0;
+  padding: 0;
+}
+.menu a {
+  display: inline-block;
+  padding: var(--sp-2) var(--sp-1);
+  color: var(--testo);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  /* Sottolineatura animata: un gradiente che si allarga al passaggio */
+  background: linear-gradient(var(--accento), var(--accento)) no-repeat left bottom / 0 2px;
+  transition: background-size 0.25s ease;
+}
+.menu a:hover,
+.menu a:focus-visible { background-size: 100% 2px; color: var(--colore-titoli); }
+
+.menu__cta {
+  padding-inline: var(--sp-3) !important;
+  border-radius: 999px;
+  background: var(--primario) !important;
+  color: #fff !important;
+}
+.menu__cta:hover { background: var(--primario-scuro) !important; }
+
+
+/* ---------------------------------------------------------------------
+   6. HERO E ILLUSTRAZIONE
+   --------------------------------------------------------------------- */
+.hero {
+  padding-block: var(--sp-6) var(--sp-5);
+  /* Sfumatura radiale delicata nell'angolo, nel colore della stagione */
+  background:
+    radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--oro) 22%, transparent), transparent 45%),
+    var(--sfondo);
+}
+.hero__griglia {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: var(--sp-5);
+  align-items: center;
+}
+.occhiello {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accento);
+}
+.evidenza {
+  /* Effetto "evidenziatore" ottenuto con un gradiente sotto il testo */
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--oro) 45%, transparent) 62%);
+}
+.hero__lead { font-size: 1.15rem; color: var(--testo-tenue); max-width: 36rem; }
+.hero__azioni { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-4); }
+
+/* Pulsanti riutilizzabili */
+.bottone {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--primario);
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+.bottone:hover { transform: translateY(-2px); }
+.bottone--pieno { background: var(--primario); color: #fff; }
+.bottone--pieno:hover { background: var(--primario-scuro); color: #fff; }
+.bottone--vuoto { background: transparent; color: var(--primario); }
+
+.hero__illustrazione { margin: 0; }
+.hero__illustrazione svg {
+  width: 100%;
+  height: auto;
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+  background: color-mix(in srgb, var(--primario) 8%, #e8f0f4);
+}
+.hero__illustrazione figcaption {
+  margin-top: var(--sp-2);
+  font-size: 0.85rem;
+  color: var(--testo-tenue);
+  text-align: center;
+}
+/* Colori dei singoli elementi dell'SVG */
+.ill-sole { fill: var(--oro); }
+.ill-monte { fill: var(--roccia); }
+.ill-prato { fill: var(--primario); }
+.ill-alberi rect { fill: #5b4632; }
+.ill-alberi circle { fill: color-mix(in srgb, var(--primario) 70%, #9ccf6c); }
+.ill-strati { stroke: rgb(255 255 255 / 0.35); stroke-width: 2; fill: none; }
+.ill-celle path { fill: #3a352e; }
+.ill-mele circle { fill: var(--accento); }
+
+
+/* ---------------------------------------------------------------------
+   7. SEZIONE IMPRESA: scheda anagrafica
+   --------------------------------------------------------------------- */
+.scheda {
+  margin: 0;
+  background: var(--superficie);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+  overflow: hidden;
+}
+.scheda div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+}
+/* Righe alternate (zebratura) per facilitare la lettura */
+.scheda div:nth-child(even) { background: var(--sfondo); }
+.scheda dt { font-weight: 700; color: var(--colore-titoli); }
+.scheda dd { margin: 0; }
+
+
+/* ---------------------------------------------------------------------
+   8. IL VIAGGIO DELLA MELA (timeline verticale)
+   --------------------------------------------------------------------- */
+.viaggio {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 var(--sp-5);
+  position: relative;
+  /* Contatore CSS non necessario: i numeri sono già nei titoli h3 */
+}
+/* La linea verticale della timeline è uno pseudo-elemento: nessun markup extra */
+.viaggio::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 4px;
+  border-radius: 4px;
+  /* La linea sfuma dal verde (frutteto) al grigio (roccia) */
+  background: linear-gradient(var(--primario), var(--oro) 50%, var(--roccia));
+}
+.tappa {
+  position: relative;
+  margin-bottom: var(--sp-4);
+}
+.tappa article {
+  background: var(--superficie);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  padding: var(--sp-4) var(--sp-4) var(--sp-3);
+  box-shadow: var(--ombra);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.tappa article:hover {
+  transform: translateX(6px);
+  box-shadow: 0 10px 30px rgb(31 42 34 / 0.14);
+}
+/* Il "nodo" circolare sulla linea, con l'icona della tappa */
+.tappa__icona {
+  position: absolute;
+  left: calc(-1 * var(--sp-5) - 0.15rem);
+  top: var(--sp-4);
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--superficie);
+  border: 3px solid var(--primario);
+  font-size: 1.15rem;
+}
+/* La tappa nella roccia ha un aspetto "minerale" per distinguerla */
+.tappa--roccia article {
+  background:
+    repeating-linear-gradient(170deg, transparent 0 22px, rgb(0 0 0 / 0.04) 22px 24px),
+    #efece6;
+  border-color: var(--roccia);
+}
+.tappa--roccia .tappa__icona { border-color: var(--roccia); }
+
+
+/* ---------------------------------------------------------------------
+   9. CRUSCOTTO INDICATORI
+   --------------------------------------------------------------------- */
+.cruscotto {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--sp-3);
+}
+.indicatore {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  background: var(--superficie);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  border-top: 5px solid var(--primario);
+}
+.indicatore__cifra {
+  font-family: var(--font-titoli);
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--colore-titoli);
+  /* Cifre a larghezza fissa: i numeri restano allineati tra le schede */
+  font-variant-numeric: tabular-nums;
+}
+.indicatore__etichetta { color: var(--testo-tenue); font-size: 0.95rem; }
+/* La barra: il contenitore grigio è lo sfondo, la parte colorata è un
+   gradiente lungo esattamente --valore percento. calc() converte il
+   numero (es. 97) in percentuale (97%) */
+.indicatore__barra {
+  margin-top: auto;
+  height: 8px;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, var(--primario), var(--oro)) no-repeat 0 0 / calc(var(--valore) * 1%) 100%,
+    var(--sfondo-tinta);
+}
+.indicatore--testo { border-top-color: var(--accento); }
+
+
+/* ---------------------------------------------------------------------
+   10. ARCHIVIO REPORT E FILTRO SENZA JAVASCRIPT
+   --------------------------------------------------------------------- */
+.filtro {
+  border: 0;
+  padding: 0;
+  margin: 0 0 var(--sp-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.filtro legend {
+  float: left;               /* affianca la legenda ai pulsanti */
+  margin-right: var(--sp-2);
+  font-weight: 700;
+}
+/* I radio veri sono resi invisibili ma restano focalizzabili da tastiera;
+   l'aspetto di "pillola" è dato alla label associata */
+.filtro input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.filtro label {
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  border: 2px solid var(--bordo);
+  background: var(--superficie);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+/* Il selettore "+" (fratello adiacente) colpisce la label subito dopo il
+   radio selezionato */
+.filtro input:checked + label {
+  background: var(--primario);
+  border-color: var(--primario);
+  color: #fff;
+}
+.filtro input:focus-visible + label {
+  outline: 3px solid var(--oro);
+  outline-offset: 2px;
+}
+
+/* IL FILTRO VERO E PROPRIO:
+   se nell'archivio è selezionato "Bilanci Melinda", nascondi tutte le
+   schede il cui data-tipo NON è "melinda"; analogamente per "filiera".
+   Gli elementi con display:none sono ignorati anche dagli screen reader,
+   quindi il filtro è coerente per tutti gli utenti. */
+.archivio:has(#filtro-melinda:checked) .documento:not([data-tipo="melinda"]),
+.archivio:has(#filtro-filiera:checked) .documento:not([data-tipo="filiera"]) {
+  display: none;
+}
+
+.documenti {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr));
+  gap: var(--sp-4);
+}
+.documento article {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  background: var(--superficie);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+}
+/* Il report più recente occupa tutta la riga ed è messo in risalto */
+.documento--evidenza { grid-column: 1 / -1; }
+.documento--evidenza article { border: 2px solid var(--primario); }
+
+/* Copertina stilizzata: un "libretto" disegnato con gradienti e bordi */
+.documento__copertina {
+  aspect-ratio: 3 / 4;
+  border-radius: 6px 10px 10px 6px;
+  display: grid;
+  place-items: end start;
+  padding: var(--sp-2);
+  color: #fff;
+  font-family: var(--font-titoli);
+  font-weight: 700;
+  font-size: 1.4rem;
+  background:
+    radial-gradient(circle at 70% 35%, var(--accento) 0 18%, transparent 19%),
+    linear-gradient(160deg, var(--primario), var(--primario-scuro));
+  /* Bordo sinistro più scuro: simula la costa rilegata */
+  box-shadow: inset 6px 0 0 rgb(0 0 0 / 0.2), var(--ombra);
+}
+.documento__copertina--archivio { background: linear-gradient(160deg, var(--roccia), #5d564c); }
+.documento__copertina--dati { background: repeating-linear-gradient(0deg, #2b4c5e 0 14px, #335a6f 14px 28px); }
+.documento__copertina--filiera { background: linear-gradient(160deg, var(--oro), #8f7317); }
+
+.documento__etichetta {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--accento);
+  margin-bottom: var(--sp-1);
+}
+.documento__meta { font-size: 0.88rem; color: var(--testo-tenue); }
+.documento__azioni {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.link-fonte { font-weight: 600; font-size: 0.95rem; }
+
+
+/* ---------------------------------------------------------------------
+   11. FAQ, PIÈ DI PAGINA, SELETTORE STAGIONI
+   --------------------------------------------------------------------- */
+.faq {
+  border-bottom: 1px solid var(--bordo);
+  padding-block: var(--sp-3);
+}
+.faq summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--colore-titoli);
+  list-style: none;              /* toglie il triangolino predefinito */
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+.faq summary::-webkit-details-marker { display: none; }  /* Safari */
+/* Segno "+" che ruota diventando "×" quando la domanda è aperta */
+.faq summary::after {
+  content: "+";
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--accento);
+  transition: transform 0.2s ease;
+}
+.faq[open] summary::after { transform: rotate(45deg); }
+.faq p { margin-top: var(--sp-3); color: var(--testo-tenue); }
+
+.piede {
+  background: var(--primario-scuro);
+  color: #e9efe6;
+  padding-block: var(--sp-5);
+  font-size: 0.95rem;
+  transition: background-color 0.4s ease;
+}
+.piede__griglia {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: var(--sp-5);
+  align-items: start;
+}
+.piede a { color: #fff; }
+.logo--piede { color: #fff; margin-bottom: var(--sp-2); }
+.piede__titolo { color: #fff; font-size: 1rem; font-family: var(--font-testo); }
+.piede__fonti { margin: 0; padding-left: 1.1rem; }
+.torna-su { font-weight: 700; white-space: nowrap; }
+
+/* Selettore delle stagioni: piccolo pannello fisso in basso a destra */
+.stagioni {
+  position: fixed;
+  right: var(--sp-3);
+  bottom: var(--sp-3);
+  z-index: 60;
+  display: flex;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: var(--sp-1);
+  border: 1px solid var(--bordo);
+  border-radius: 999px;
+  background: var(--superficie);
+  box-shadow: var(--ombra);
+}
+.stagioni input { position: absolute; opacity: 0; pointer-events: none; }
+.stagioni label {
+  width: 2.4rem;
+  height: 2.4rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.15rem;
+  transition: background-color 0.2s ease;
+}
+.stagioni label:hover { background: var(--sfondo-tinta); }
+.stagioni input:checked + label { background: color-mix(in srgb, var(--primario) 22%, transparent); }
+.stagioni input:focus-visible + label { outline: 3px solid var(--oro); }
+
+
+/* ---------------------------------------------------------------------
+   12. MEDIA QUERY
+   --------------------------------------------------------------------- */
+
+/* Tablet e smartphone: l'hero passa a una colonna, l'illustrazione sotto */
+@media (max-width: 52rem) {
+  .hero__griglia { grid-template-columns: 1fr; }
+  .piede__griglia { grid-template-columns: 1fr; }
+}
+
+/* Smartphone: menu più compatto, schede dei documenti impilate */
+@media (max-width: 36rem) {
+  body { font-size: 1rem; }
+  .intestazione__riga { justify-content: center; }
+  .menu { justify-content: center; }
+  .scheda div { grid-template-columns: 1fr; gap: 0; }
+  .documento article { grid-template-columns: 1fr; }
+  .documento__copertina { aspect-ratio: auto; height: 4rem; }
+  .viaggio { padding-left: var(--sp-4); }
+  .tappa__icona { left: calc(-1 * var(--sp-4) - 0.6rem); width: 2.2rem; height: 2.2rem; font-size: 1rem; }
+}
+
+/* Tema scuro: rispetta la preferenza impostata nel sistema operativo.
+   Si cambiano solo le variabili neutre; i temi stagionali continuano a
+   funzionare perché agiscono sulle variabili d'accento */
+@media (prefers-color-scheme: dark) {
+  :root,
+  body:has(#stagione-inverno:checked) {
+    --sfondo: #141a16;
+    --sfondo-tinta: #1b231e;
+    --superficie: #212a24;
+    --testo: #e8ece6;
+    --testo-tenue: #b3bdb5;
+    --bordo: #36423a;
+  }
+  body { --colore-titoli: #d7e6d2; }
+  .intestazione { background: rgb(20 26 22 / 0.88); }
+  .tappa--roccia article { background: #2a2925; }
+  .piede { background: #0d110e; }
+  .bottone--pieno, .menu__cta { color: #fff; }
+  /* Su sfondo scuro i verdi pieni hanno poco contrasto: link e pulsanti
+     vuoti usano il colore chiaro dei titoli */
+  a, .bottone--vuoto { color: var(--colore-titoli); }
+  .bottone--vuoto { border-color: var(--colore-titoli); }
+}
+
+/* Movimento ridotto: chi soffre di disturbi vestibolari può disattivare le
+   animazioni dal sistema operativo; il sito rispetta questa scelta */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Stampa: una versione pulita su carta, senza menu e controlli interattivi,
+   con l'indirizzo dei link scritto accanto al testo */
+@media print {
+  .intestazione,
+  .stagioni,
+  .skip-link,
+  .filtro,
+  .hero__azioni,
+  .torna-su { display: none !important; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .sezione, .hero { padding-block: 1rem; }
+  .sezione--tinta { background: none; }
+  .tappa article, .documento article, .indicatore, .scheda { box-shadow: none; break-inside: avoid; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+  .piede { background: none; color: #000; }
+  .piede a { color: #000; }
+}
